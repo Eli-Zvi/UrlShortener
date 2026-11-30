@@ -11,10 +11,12 @@ import java.util.UUID;
 public interface UserRepository extends JpaRepository<AppUser, UUID> {
     Optional<AppUser> getAppUserByUsername(String username);
 
-    @Query("SELECT CASE WHEN COUNT(u) > 0 then true ELSE false END " +
+    @Query("SELECT EXISTS(" +
+            "SELECT 1 " +
             "FROM AppUser u " +
             "WHERE u.username = :username " +
             "OR " +
-            "u.email = :email")
+            "u.email = :email" +
+            ")")
     boolean existsByUsernameOrEmail(@Param("username") String username, @Param("email") String email);
 }
